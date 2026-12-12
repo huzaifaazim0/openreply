@@ -33,6 +33,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+!.env.production.secrets.example
 
 # vercel
 .vercel
@@ -43,3 +44,7 @@ next-env.d.ts
 
 /app/generated/prisma
 .gstack/
+
+# Local production secrets (never commit)
+.env.production.secrets
+.env.production.local
