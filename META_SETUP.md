@@ -1,6 +1,8 @@
 # Meta / Instagram connection checklist (direct, open-source path)
 
-Use with production URL from [DEPLOY.md](DEPLOY.md). No Zernio.
+Default for this project is **local** ([LOCAL.md](LOCAL.md)). No Zernio.
+
+For Meta webhooks/OAuth against a local app, run a tunnel (`cloudflared tunnel --url http://127.0.0.1:3020`) and set `NEXTAUTH_URL` / `AUTH_URL` to that HTTPS URL, then use the same host below as `YOUR-DOMAIN`.
 
 ## Prerequisites
 
