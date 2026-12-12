@@ -13,12 +13,13 @@ Use with production URL from [DEPLOY.md](DEPLOY.md). No Zernio.
 
 1. Create (or open) an app at https://developers.facebook.com/
 2. Add **Instagram** product — Instagram Login (or Unified login for apps created Oct 2026+)
-3. Valid OAuth redirect URI (confirm exact path in `docs/setup.md` for this version):
-   - `https://YOUR-DOMAIN/api/auth/callback/instagram`
+3. Valid OAuth redirect URI:
+   - `https://YOUR-DOMAIN/api/instagram/callback`
 4. Webhooks:
-   - Callback URL: `https://YOUR-DOMAIN/api/webhooks/meta` (confirm in `docs/setup.md`)
+   - Callback URL: `https://YOUR-DOMAIN/api/webhook`
    - Verify token: same as `WEBHOOK_VERIFY_TOKEN`
-   - Subscribe to `comments` and `messages` (for comment-to-DM + DM/Story triggers)
+   - Subscribe to fields: `comments` and `messages`
+5. App must be **Live** for real comment webhooks (Development mode only delivers console Test events)
 5. Add Instagram testers under **Standard Access** for first end-to-end test
 6. Start **App Review / Advanced Access** when ready for non-tester accounts — see [META_APP_REVIEW.md](META_APP_REVIEW.md)
 
