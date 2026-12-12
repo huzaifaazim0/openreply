@@ -116,13 +116,23 @@ Full walkthrough: [docs/setup.md](docs/setup.md), [META_APP_REVIEW.md](META_APP_
 4. Comment `TEST` from a **different** IG account.
 5. Confirm private reply + DM Logs.
 
-## Local Docker (optional smoke test)
+## Local Docker (verified smoke path)
+
+On machines that already use Postgres/Redis on 5432/6379, this fork’s `docker-compose.yml` maps:
+
+- Postgres → host **15432**
+- Redis → host **16379**
 
 ```bash
 docker compose up -d
-cp .env.example .env   # fill secrets
+cp .env.example .env   # fill secrets; set DATABASE_URL/REDIS_URL to the ports above
 npm install
 npm run db:generate && npm run db:migrate
-npm run dev            # terminal 1
-npm run worker         # terminal 2
+npm run dev -- -p 3020 -H 127.0.0.1   # if 3000 is taken
+npm run worker
+curl -s http://127.0.0.1:3020/api/health   # expect worker.healthy: true
 ```
+
+Verified locally: DB + Redis + queue + worker heartbeat all `ok`.
+
+Cloud Vercel/Railway still requires one-time CLI login (`railway login` + `vercel login`), then `./scripts/provision-prod.sh`.
